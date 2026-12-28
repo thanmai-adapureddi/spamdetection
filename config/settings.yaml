@@ -1,0 +1,32 @@
+app:
+  name: "MsgShield"
+  subtitle: "SMS Spam & Risk Signal Analyzer"
+  default_threshold: 0.50
+
+paths:
+  raw_data: "data/raw/SMSSpamCollection"
+  model_artifact: "artifacts/spam_pipeline.joblib"
+  metrics_artifact: "artifacts/metrics.json"
+
+training:
+  test_size: 0.20
+  random_state: 42
+  tfidf:
+    ngram_range: [1, 2]
+    min_df: 2
+    max_df: 0.92
+    max_features: 12000
+    sublinear_tf: true
+    stop_words: "english"
+  classifier:
+    C: 3.0
+    max_iter: 1000
+    class_weight: "balanced"
+
+risk_tiers:
+  low_max: 0.35
+  moderate_max: 0.65
+
+explainability:
+  top_message_terms: 10
+  top_global_terms: 20
