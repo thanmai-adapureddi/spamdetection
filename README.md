@@ -1,4 +1,4 @@
-Spam Detection
+ MsgShield — Explainable SMS Spam & Risk Signal Analyzer
 An end-to-end, explainable **SMS spam detection web app** built with **scikit-learn**, **Plotly**, and **Streamlit**.
 Rather than returning a black-box label, MsgShield explains *why* every message is flagged by combining:
 
