@@ -120,15 +120,17 @@ def build_highlighted_html(
                 ml_kind[i] = kind
                 ml_tip[i] = tooltip
 
+    
     for sig in signals:
         rank = sev_rank.get(sig.severity, 1)
         tip = f"Risk signal [{sig.severity.upper()}]: {sig.label}"
         for start, end in sig.spans:
             for i in range(max(0, start), min(n, end)):
                 current_rank = sev_rank.get(sig_sev[i] or "", 0)
-                for col, (label, text) in zip(sample_cols, SAMPLE_MESSAGES.items(), strict=False):
+                if rank >= current_rank:
                     sig_sev[i] = sig.severity
                     sig_tip[i] = tip
+
 
     # Group contiguous runs with identical styling key
     chunks: list[str] = []
