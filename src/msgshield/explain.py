@@ -41,7 +41,7 @@ def compute_token_contributions(
     coefs = classifier.coef_[0]
 
     contributions: list[TermContribution] = []
-    for idx, val in zip(vec.indices, vec.data):
+    for idx, val in zip(vec.indices, vec.data, strict=False):
         coef = float(coefs[idx])
         contrib = float(val * coef)
         if abs(contrib) < 1e-6:
@@ -126,7 +126,7 @@ def build_highlighted_html(
         for start, end in sig.spans:
             for i in range(max(0, start), min(n, end)):
                 current_rank = sev_rank.get(sig_sev[i] or "", 0)
-                if rank >= current_rank:
+                for col, (label, text) in zip(sample_cols, SAMPLE_MESSAGES.items(), strict=False):
                     sig_sev[i] = sig.severity
                     sig_tip[i] = tip
 
